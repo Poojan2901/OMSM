@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Last Message — For Krishi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital@0;1&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #020408;
+    --deep: #050c18;
+    --blue-dark: #0a1628;
+    --blue-mid: #0d2040;
+    --blue-glow: #1a4080;
+    --blue-bright: #3a7bd5;
+    --blue-light: #6ba3e8;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --white: #f0ece4;
+    --white-dim: rgba(240,236,228,0.6);
+    --white-faint: rgba(240,236,228,0.15);
+    --glass: rgba(10,22,40,0.6);
+    --glass-border: rgba(58,123,213,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* STARS CANVAS */
+  #stars-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* PAGE SYSTEM */
+  .page {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    overflow-y: auto;
+  }
+  .page.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* TYPOGRAPHY */
+  .cinzel { font-family: 'Cinzel', serif; letter-spacing: 0.15em; }
+  .mono { font-family: 'Space Mono', monospace; }
+  .italic { font-style: italic; }
+
+  h1.hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    text-align: center;
+    text-shadow: 0 0 60px rgba(58,123,213,0.4);
+    line-height: 1.2;
+  }
+
+  h2.chapter-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.4rem, 4vw, 2.8rem);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--blue-light);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
+  }
+
+  p.body-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--white-dim);
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.9;
+  }
+
+  /* TRANSMISSION BLINK */
+  .transmission-signal {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--blue-light);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .signal-dot {
+    width: 8px; height: 8px;
+    background: var(--blue-bright);
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+    box-shadow: 0 0 12px var(--blue-bright);
+  }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.1;} }
+
+  /* TYPEWRITER */
+  #typewriter-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: var(--white-dim);
+    text-align: center;
+    max-width: 600px;
+    min-height: 5em;
+    line-height: 1.9;
+    margin: 2rem auto;
+  }
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--blue-bright);
+    margin-left: 2px;
+    animation: blink 0.7s infinite;
+    vertical-align: middle;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-light);
+    background: transparent;
+    border: 1px solid var(--gold);
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    margin-top: 1.5rem;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgba(201,169,110,0.3);
+    border-color: var(--gold-light);
+  }
+
+  .btn-nav {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--blue-light);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  .btn-nav:hover { opacity: 1; }
+
+  /* NAV BAR */
+  #nav-bar {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 0.75rem 1.5rem;
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+  }
+  #nav-bar.visible { opacity: 1; pointer-events: all; }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--white-faint);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .nav-dot.active {
+    background: var(--blue-bright);
+    box-shadow: 0 0 8px var(--blue-bright);
+  }
+
+  /* GLASS CARD */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    padding: 2.5rem 3rem;
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-bright), transparent);
+    opacity: 0.5;
+  }
+
+  /* PHOTO GRID */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 900px;
+    margin: 2rem auto;
+  }
+  .photo-frame {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .photo-frame:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px rgba(58,123,213,0.3);
+  }
+  .photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.8) brightness(0.9);
+    transition: filter 0.4s;
+  }
+  .photo-frame:hover img { filter: saturate(1) brightness(1); }
+  .photo-frame .photo-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(2,4,8,0.9));
+    padding: 1.5rem 0.75rem 0.75rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--gold-light);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .photo-frame:hover .photo-caption { opacity: 1; }
+
+  /* LIGHTBOX */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(2,4,8,0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  #lightbox.open { opacity: 1; pointer-events: all; }
+  #lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    box-shadow: 0 0 60px rgba(58,123,213,0.3);
+  }
+  #lightbox-close {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    background: none; border: none;
+    color: var(--white-dim);
+    font-size: 2rem;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+  }
+  #lightbox-caption {
+    position: absolute;
+    bottom: 2rem;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1rem;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    max-width: 700px;
+    margin: 2rem auto;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--blue-bright), var(--gold), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 2rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -0.35rem; top: 0.4em;
+    width: 0.7rem; height: 0.7rem;
+    border-radius: 50%;
+    background: var(--blue-bright);
+    box-shadow: 0 0 12px var(--blue-bright);
+  }
+  .timeline-item .tl-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--blue-light);
+    margin-bottom: 0.25rem;
+  }
+  .timeline-item .tl-text {
+    font-style: italic;
+    color: var(--white-dim);
+    font-size: 1.05rem;
+  }
+
+  /* DREAM BOARD */
+  .dream-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    max-width: 850px;
+    width: 100%;
+    margin: 2rem auto;
+  }
+  .dream-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .dream-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(201,169,110,0.15);
+    transform: translateY(-4px);
+  }
+  .dream-card .dream-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .dream-card .dream-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+  }
+  .dream-card .dream-reveal {
+    position: absolute;
+    inset: 0;
+    background: var(--blue-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--white-dim);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .dream-card:hover .dream-reveal { opacity: 1; }
+
+  /* LOVE LETTER */
+  #letter-page .letter-paper {
+    background: rgba(240,236,228,0.04);
+    border: 1px solid rgba(240,236,228,0.1);
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3rem;
+    position: relative;
+  }
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      transparent, transparent 2.4rem,
+      rgba(58,123,213,0.05) 2.4rem, rgba(58,123,213,0.05) calc(2.4rem + 1px)
+    );
+    pointer-events: none;
+  }
+  .letter-content {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-style: italic;
+    color: var(--white-dim);
+    line-height: 2.1;
+    position: relative;
+    z-index: 1;
+  }
+  .letter-content p { margin-bottom: 1.5rem; }
+  .letter-salutation {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 2rem;
+  }
+  .letter-closing {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-light);
+    margin-top: 2rem;
+    text-align: right;
+  }
+
+  /* FINAL PAGE */
+  .heart-container {
+    margin: 2rem auto;
+    position: relative;
+    width: 120px;
+    height: 120px;
+  }
+  .heart {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    top: 10px; left: 10px;
+    animation: heartbeat 2s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(201,169,110,0.4)); }
+    15% { transform: scale(1.15); filter: drop-shadow(0 0 40px rgba(201,169,110,0.7)); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); filter: drop-shadow(0 0 30px rgba(201,169,110,0.5)); }
+    60% { transform: scale(1); }
+  }
+
+  /* SECRET PASSWORD */
+  #secret-page {
+    background: var(--deep);
+  }
+  .password-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--blue-bright);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 1.2rem;
+    letter-spacing: 0.5em;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    width: 300px;
+    outline: none;
+    margin: 1.5rem auto;
+    display: block;
+  }
+  .password-input::placeholder { color: var(--white-faint); font-size: 0.7rem; }
+
+  /* REASONS I LOVE YOU */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 0.75rem;
+    max-width: 900px;
+    width: 100%;
+    margin: 2rem auto;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+  .reason-item {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--white-dim);
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .reason-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--blue-light);
+    opacity: 0.5;
+    flex-shrink: 0;
+    padding-top: 0.2rem;
+  }
+
+  /* PAGE CONTENT SCROLL */
+  .page-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 3rem 1rem 6rem;
+  }
+
+  /* SEPARATOR */
+  .sep {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-bright), transparent);
+    margin: 1.5rem auto;
+    opacity: 0.5;
+  }
+
+  /* GOLD SEPARATOR */
+  .sep-gold {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1rem auto;
+    opacity: 0.4;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 2px; }
+
+  /* FADE IN ANIMATION */
+  .fade-in {
+    animation: fadeIn 1s ease forwards;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+  .fade-in-delay-1 { animation-delay: 0.3s; animation-fill-mode: both; }
+  .fade-in-delay-2 { animation-delay: 0.6s; animation-fill-mode: both; }
+  .fade-in-delay-3 { animation-delay: 0.9s; animation-fill-mode: both; }
+  .fade-in-delay-4 { animation-delay: 1.2s; animation-fill-mode: both; }
+
+  /* GLOW TEXT */
+  .glow { text-shadow: 0 0 40px rgba(58,123,213,0.6); }
+  .glow-gold { text-shadow: 0 0 30px rgba(201,169,110,0.5); }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .glass-card { padding: 1.5rem; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .dream-board { grid-template-columns: repeat(2, 1fr); }
+    .letter-paper { padding: 1.5rem; }
+  }
+
+  /* SECRET GALLERY in password page */
+  .secret-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+    max-width: 800px;
+    width: 100%;
+    margin: 1.5rem auto;
+  }
+
+  /* Floating particles */
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatParticle linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; transform: translateY(80vh) scale(1); }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) scale(0.5); opacity: 0; }
+  }
+
+  /* WORLD MAP */
+  .world-map-container {
+    width: 100%;
+    max-width: 700px;
+    margin: 2rem auto;
+    position: relative;
+  }
+  .world-map-container svg { width: 100%; height: auto; }
+  .location-pulse {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { r: 6; opacity: 1; }
+    50% { r: 12; opacity: 0.3; }
+  }
+
+  /* PAGE NUMBER */
+  .page-indicator {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--blue-light);
+    opacity: 0.4;
+    position: fixed;
+    top: 1.5rem;
+    right: 2rem;
+    z-index: 200;
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars canvas -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- Page indicator -->
+<div class="page-indicator" id="page-indicator">01 / 09</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close">×</button>
+  <img id="lightbox-img" src="" alt="" />
+  <div id="lightbox-caption"></div>
+</div>
+
+<!-- NAV BAR -->
+<div id="nav-bar">
+  <button class="btn-nav" id="btn-prev">← PREV</button>
+  <div id="nav-dots" style="display:flex;gap:8px;align-items:center;"></div>
+  <button class="btn-nav" id="btn-next">NEXT →</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 0: LANDING                                               -->
+<!-- ============================================================ -->
+<div class="page active" id="page-landing" data-page="0">
+  <div style="text-align:center;z-index:2;">
+    <div class="transmission-signal fade-in">
+      <div class="signal-dot"></div>
+      <span>INCOMING TRANSMISSION — YEAR 2036</span>
+      <div class="signal-dot"></div>
+    </div>
+
+    <h1 class="hero-title glow fade-in fade-in-delay-1">
+      The Last Message
+    </h1>
+
+    <div class="sep fade-in fade-in-delay-2"></div>
+
+    <div id="typewriter-text" class="fade-in fade-in-delay-3">
+      <span class="cursor"></span>
+    </div>
+
+    <button class="btn-primary fade-in fade-in-delay-4" id="btn-open-transmission">
+      OPEN TRANSMISSION
+    </button>
+
+    <p style="margin-top:3rem;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;color:var(--blue-light);opacity:0.3;" class="fade-in fade-in-delay-4">
+      ✦ click a star to find a secret ✦
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 1: CHAPTER 1 — The Day Everything Began                 -->
+<!-- ============================================================ -->
+<div class="page" id="page-ch1" data-page="1">
+  <div class="page-content">
+    <div class="chapter-num">CHAPTER ONE</div>
+    <h2 class="chapter-title">The Day Everything Began</h2>
+    <div class="sep-gold"></div>
+
+    <p class="body-text" style="margin-bottom:2rem;">
+      <em>I've thought about this day more times than I can count, Kira. The day I first saw you — really saw you. And even ten years later, I remember every detail like it was this morning.</em>
+    </p>
+
+    <div class="photo-grid" id="ch1-photos">
+      <!-- Photos loaded from config -->
+    </div>
+
+    <div class="timeline" id="ch1-timeline">
+      <!-- Timeline loaded from config -->
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(2)">Continue →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 2: CHAPTER 2 — The Distance                             -->
+<!-- ============================================================ -->
+<div class="page" id="page-ch2" data-page="2">
+  <div class="page-content">
+    <div class="chapter-num">CHAPTER TWO</div>
+    <h2 class="chapter-title">The Distance</h2>
+    <div class="sep-gold"></div>
+
+    <p class="body-text">
+      <em>They say distance makes the heart grow fonder, Mommy. What nobody tells you is that it also makes you count every hour, every mile, every message — and love every single one of them.</em>
+    </p>
+
+    <div class="world-map-container">
+      <svg viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg" id="world-map-svg">
+        <!-- Simplified world map outline -->
+        <rect width="900" height="450" fill="rgba(5,12,24,0.8)" rx="4"/>
+        <!-- Grid lines -->
+        <line x1="0" y1="225" x2="900" y2="225" stroke="rgba(58,123,213,0.1)" stroke-width="1"/>
+        <line x1="450" y1="0" x2="450" y2="450" stroke="rgba(58,123,213,0.1)" stroke-width="1"/>
+        <!-- Simplified continent shapes as paths -->
+        <g fill="rgba(26,64,128,0.4)" stroke="rgba(58,123,213,0.3)" stroke-width="0.5">
+          <!-- North America rough -->
+          <path d="M80,80 L200,70 L230,120 L210,180 L160,220 L120,200 L90,160 Z"/>
+          <!-- South America rough -->
+          <path d="M160,240 L200,230 L220,290 L200,360 L160,380 L140,330 L130,270 Z"/>
+          <!-- Europe rough -->
+          <path d="M400,80 L460,75 L480,120 L450,150 L410,140 L390,110 Z"/>
+          <!-- Africa rough -->
+          <path d="M410,160 L470,150 L490,220 L470,300 L430,320 L400,280 L390,200 Z"/>
+          <!-- Asia rough -->
+          <path d="M480,60 L680,50 L720,100 L700,180 L620,210 L520,190 L480,140 Z"/>
+          <!-- India rough -->
+          <path d="M560,180 L610,175 L620,240 L580,270 L550,240 Z"/>
+          <!-- Australia rough -->
+          <path d="M660,280 L740,270 L760,330 L720,360 L660,340 Z"/>
+        </g>
+
+        <!-- Location 1: Poojan's city (Surat, India approx) -->
+        <g id="loc-surat" transform="translate(598,205)">
+          <circle class="location-pulse" cx="0" cy="0" r="6" fill="rgba(58,123,213,0.3)" stroke="none"/>
+          <circle cx="0" cy="0" r="4" fill="var(--blue-bright)" opacity="0.9"/>
+          <text x="8" y="-10" fill="var(--gold-light)" font-family="Space Mono,monospace" font-size="9" letter-spacing="1">ME</text>
+        </g>
+
+        <!-- Location 2: Her city — update coordinates in config -->
+        <g id="loc-her" transform="translate(200,150)">
+          <circle class="location-pulse" cx="0" cy="0" r="6" fill="rgba(201,169,110,0.3)" stroke="none"/>
+          <circle cx="0" cy="0" r="4" fill="var(--gold)" opacity="0.9"/>
+          <text x="8" y="-10" fill="var(--gold-light)" font-family="Space Mono,monospace" font-size="9" letter-spacing="1">KIRA ♡</text>
+        </g>
+
+        <!-- Animated connection line -->
+        <line id="map-line" x1="598" y1="205" x2="200" y2="150"
+              stroke="url(#lineGrad)" stroke-width="1.5" stroke-dasharray="6 4"
+              opacity="0.6">
+          <animate attributeName="stroke-dashoffset" values="0;-20" dur="1.5s" repeatCount="indefinite"/>
+        </line>
+
+        <defs>
+          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3a7bd5"/>
+            <stop offset="100%" stop-color="#c9a96e"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Distance label -->
+        <text x="390" y="165" fill="rgba(240,236,228,0.4)" font-family="Space Mono,monospace" font-size="8" text-anchor="middle" letter-spacing="2">
+          ∞ km apart, 1 heart together
+        </text>
+      </svg>
+    </div>
+
+    <p class="body-text" style="margin-top:1rem;">
+      <em>No matter the miles between us, kajukatli — every night I looked at the same moon knowing you were looking at it too.</em>
+    </p>
+
+    <button class="btn-primary" onclick="goToPage(3)" style="margin-top:2rem;">Continue →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 3: CHAPTER 3 — The Nights We Missed Each Other          -->
+<!-- ============================================================ -->
+<div class="page" id="page-ch3" data-page="3">
+  <div id="night-stars" style="position:fixed;inset:0;z-index:1;pointer-events:none;"></div>
+  <div class="page-content" style="position:relative;z-index:2;">
+    <div class="chapter-num">CHAPTER THREE</div>
+    <h2 class="chapter-title">The Nights We Missed Each Other</h2>
+    <div class="sep-gold"></div>
+
+    <p class="body-text">
+      <em>Do you remember those late-night calls? Where we'd fall asleep talking, neither of us wanting to be the one to hang up? I used to count your breaths just to feel close to you.</em>
+    </p>
+
+    <div class="sep"></div>
+
+    <div class="glass-card" style="max-width:600px;margin:2rem auto;">
+      <p style="font-style:italic;color:var(--gold-light);font-size:1.1rem;text-align:center;margin-bottom:1rem;">
+        "Mine" — a word you gave me
+      </p>
+      <p class="body-text" style="text-align:left;">
+        Every time you called me <em>mine</em>, Kira, it felt like the whole universe rearranged itself just to make that true. Those nights were hard. But they made every moment together feel like something out of a dream.
+      </p>
+    </div>
+
+    <div class="photo-grid" id="ch3-photos">
+      <!-- Photos loaded from config -->
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(4)" style="margin-top:2rem;">Continue →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 4: CHAPTER 4 — The Future We Dreamed About              -->
+<!-- ============================================================ -->
+<div class="page" id="page-ch4" data-page="4">
+  <div class="page-content">
+    <div class="chapter-num">CHAPTER FOUR</div>
+    <h2 class="chapter-title">The Future We Dreamed About</h2>
+    <div class="sep-gold"></div>
+
+    <p class="body-text">
+      <em>Mommy, every dream we whispered about on those calls? We lived them. Here's a glimpse — hover over each one.</em>
+    </p>
+
+    <div class="dream-board" id="dream-board">
+      <!-- Loaded from config -->
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(5)" style="margin-top:2rem;">Continue →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 5: CHAPTER 5 — The Timeline We Built                    -->
+<!-- ============================================================ -->
+<div class="page" id="page-ch5" data-page="5">
+  <div class="page-content">
+    <div class="chapter-num">CHAPTER FIVE</div>
+    <h2 class="chapter-title">The Timeline We Built</h2>
+    <div class="sep-gold"></div>
+
+    <p class="body-text">
+      <em>Every great love story has a timeline. Ours stretches from the moment we met all the way into a future still being written.</em>
+    </p>
+
+    <div class="timeline" id="main-timeline">
+      <!-- Loaded from config -->
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(6)" style="margin-top:2rem;">Continue →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 6: CHAPTER 6 — A Letter                                 -->
+<!-- ============================================================ -->
+<div class="page" id="letter-page" data-page="6">
+  <div class="page-content">
+    <div class="chapter-num">CHAPTER SIX</div>
+    <h2 class="chapter-title">A Letter I Never Wanted You To Miss</h2>
+    <div class="sep-gold"></div>
+
+    <div class="letter-paper">
+      <div class="letter-content" id="letter-content">
+        <!-- Typed dynamically -->
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(7)" style="margin-top:2rem;" id="btn-after-letter">Continue →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 7: THE LAST MESSAGE                                      -->
+<!-- ============================================================ -->
+<div class="page" id="page-final" data-page="7">
+  <div style="text-align:center;z-index:2;padding:2rem;">
+    <div class="chapter-num">THE LAST MESSAGE</div>
+    <h1 class="hero-title glow" style="margin-bottom:1rem;">
+      Still Being Written
+    </h1>
+    <div class="sep-gold"></div>
+
+    <p class="body-text" style="margin:1.5rem auto;max-width:560px;">
+      <em>If there is one thing I learned after all these years, Krishi... it is that every single day I spent loving you was worth it. Every distance. Every wait. Every goodbye. Every hello.</em>
+    </p>
+
+    <div class="heart-container">
+      <svg class="heart" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50,85 C50,85 5,55 5,30 C5,15 17,5 30,5 C38,5 45,9 50,15 C55,9 62,5 70,5 C83,5 95,15 95,30 C95,55 50,85 50,85 Z"
+              fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+        <path d="M50,78 C50,78 10,52 10,30 C10,18 20,10 30,10 C38,10 44,14 50,20 C56,14 62,10 70,10 C80,10 90,18 90,30 C90,52 50,78 50,78 Z"
+              fill="rgba(201,169,110,0.15)"/>
+      </svg>
+    </div>
+
+    <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.2rem,3vw,2rem);font-weight:400;letter-spacing:0.15em;color:var(--gold-light);margin:1.5rem 0;text-shadow:0 0 30px rgba(201,169,110,0.4);">
+      To Be Continued...
+    </h2>
+
+    <p style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.3em;color:var(--blue-light);opacity:0.5;margin-top:1rem;">
+      Because our story is still being written, Kira. ♡
+    </p>
+
+    <div style="margin-top:3rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="goToPage(8)" style="font-size:0.7rem;padding:0.75rem 1.5rem;">
+        ✦ ENTER OUR SECRET SPACE
+      </button>
+      <button class="btn-primary" onclick="goToPage(0)" style="font-size:0.7rem;padding:0.75rem 1.5rem;border-color:var(--blue-bright);color:var(--blue-light);">
+        ↺ FROM THE BEGINNING
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 8: SECRET — PASSWORD                                     -->
+<!-- ============================================================ -->
+<div class="page" id="secret-page" data-page="8">
+  <div style="text-align:center;z-index:2;padding:2rem;width:100%;">
+    <div class="chapter-num">CLASSIFIED TRANSMISSION</div>
+    <h2 class="chapter-title">Enter Our Secret</h2>
+    <div class="sep-gold"></div>
+    <p class="body-text">
+      <em>You know the password, Kira. You always have.</em>
+    </p>
+    <input class="password-input" type="password" id="secret-input" placeholder="type the password..." maxlength="20"/>
+    <div id="pw-hint" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--blue-light);opacity:0.5;margin-top:0.5rem;">
+      hint: what we are, forever
+    </div>
+    <div id="secret-content" style="display:none;width:100%;">
+      <div class="sep" style="margin:2rem auto;"></div>
+      <h2 class="chapter-title" style="font-size:1.5rem;">100 Reasons I Love You</h2>
+      <div class="reasons-grid" id="reasons-grid">
+        <!-- Loaded from config -->
+      </div>
+      <div class="sep" style="margin:2rem auto;"></div>
+      <h2 class="chapter-title" style="font-size:1.5rem;margin-top:1rem;">Our Secret Gallery</h2>
+      <div class="secret-gallery" id="secret-gallery">
+        <!-- Loaded from config -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS                                                       -->
+<!-- ============================================================ -->
+<script>
+// ══════════════════════════════════════════════════════════════
+// ✦ CONFIGURATION — Edit everything here ✦
+// ══════════════════════════════════════════════════════════════
+const CONFIG = {
+
+  // Her names (used throughout)
+  names: ['Krishi', 'Kira', 'Mommy', 'kajukatli', 'Mine'],
+
+  // ── CHAPTER 1 PHOTOS ──────────────────────────────────────
+  // Add your photo files to a folder next to this HTML file,
+  // then update the src paths below.
+  ch1Photos: [
+    { src: 'photos/memory1.jpg', caption: 'The beginning of everything' },
+    { src: 'photos/memory2.jpg', caption: 'A moment I never want to forget' },
+    { src: 'photos/memory3.jpg', caption: 'You, being you' },
+    { src: 'photos/memory4.jpg', caption: 'My favourite frame' },
+  ],
+
+  // ── CHAPTER 3 PHOTOS ──────────────────────────────────────
+  ch3Photos: [
+    { src: 'photos/night1.jpg', caption: 'Late night, close hearts' },
+    { src: 'photos/night2.jpg', caption: 'Missing you, always' },
+    { src: 'photos/night3.jpg', caption: 'The moon we shared' },
+  ],
+
+  // ── SECRET GALLERY PHOTOS ─────────────────────────────────
+  secretPhotos: [
+    { src: 'photos/secret1.jpg', caption: 'Only ours' },
+    { src: 'photos/secret2.jpg', caption: 'Frozen in time' },
+    { src: 'photos/secret3.jpg', caption: 'The real us' },
+    { src: 'photos/secret4.jpg', caption: 'My world' },
+    { src: 'photos/secret5.jpg', caption: '♡' },
+    { src: 'photos/secret6.jpg', caption: 'Shhh' },
+  ],
+
+  // ── MAP LOCATIONS ─────────────────────────────────────────
+  // SVG coordinates on the 900×450 map above.
+  // Surat India ≈ (598, 205) — already set
+  // Update 'her' location to match her actual city:
+  mapLocations: {
+    me:  { x: 598, y: 205, label: 'Me' },
+    her: { x: 200, y: 150, label: 'Kira ♡' },  // ← Change these x,y
+  },
+
+  // ── CHAPTER 1 TIMELINE ────────────────────────────────────
+  ch1Timeline: [
+    { date: 'THE FIRST DAY', text: 'I noticed you before I even knew your name.' },
+    { date: 'FIRST CONVERSATION', text: 'You said something that made me think — this person is different.' },
+    { date: 'THE MOMENT I KNEW', text: 'I realised I was already falling, and I did not want to stop.' },
+  ],
+
+  // ── MAIN TIMELINE ─────────────────────────────────────────
+  mainTimeline: [
+    { date: 'THE BEGINNING', text: 'We found each other.' },
+    { date: 'FIRST ANNIVERSARY ♡', text: 'One full year of choosing each other every single day.' },
+    { date: 'EVERY HARD DAY', text: 'We stayed. That\'s what mattered.' },
+    { date: 'THE DAY WE CLOSED THE DISTANCE', text: '(coming soon — future me promises)', future: true },
+    { date: 'FOREVER', text: 'Our story doesn\'t end. It just keeps getting better.', future: true },
+  ],
+
+  // ── DREAM BOARD ───────────────────────────────────────────
+  dreams: [
+    { icon: '✈', label: 'First Trip', reveal: 'We stood at the edge of the world and held hands.' },
+    { icon: '🎓', label: 'Graduation', reveal: 'I cheered the loudest when they called your name.' },
+    { icon: '🏠', label: 'Our Home', reveal: 'It smelled like coffee and felt like peace.' },
+    { icon: '💍', label: 'The Day', reveal: 'You said yes. Of course you said yes.' },
+    { icon: '🌅', label: 'Adventures', reveal: 'A thousand mornings, and every one with you.' },
+    { icon: '🐾', label: 'Our Family', reveal: 'We built something beautiful together.' },
+  ],
+
+  // ── LOVE LETTER ───────────────────────────────────────────
+  letter: `My dearest Krishi,
+
+Ten years is a long time. Long enough to watch someone become the best part of every single day, long enough to know someone's laugh before you even hear the joke.
+
+I am writing this from the future — a future where I wake up next to you. Where your kajukatli nickname somehow stuck for decades. Where I still call you mine because nothing more accurate has ever existed.
+
+There were days when the distance felt impossible. When the calls weren't enough and the days felt too long. But you know what I always came back to? The way you make ordinary moments feel like something out of a story worth telling.
+
+You are patient in a way that saved me. You are kind in a way that changed me. And you are mine in a way that I will never stop being grateful for.
+
+To my Kira, my Mommy, my kajukatli — thank you for staying. Thank you for choosing this, choosing us, every single day.
+
+Our story is still being written. And I cannot wait for every page.
+
+With everything I have and everything I am,
+
+Yours — always.`,
+
+  // ── 100 REASONS I LOVE YOU ────────────────────────────────
+  reasons: [
+    'The way you say my name',
+    'How you laugh before the punchline even lands',
+    'Your stubbornness (it\'s endearing, I promise)',
+    'The way you care about people, deeply and quietly',
+    'Your voice at 2am when we talk forever',
+    'How you make every ordinary moment feel special',
+    'The faces you make when you\'re thinking',
+    'Your patience with me, even when I don\'t deserve it',
+    'The way you love, fully and without condition',
+    'How you call me yours and mean it',
+    'Your smile — specifically the real one, not the posed one',
+    'How you remember small things that matter',
+    'The way you fight for people you love',
+    'Your handwriting (it\'s chaos and I love it)',
+    'How you get excited about things you care about',
+    'The way you listen — really listen',
+    'Your weird obsessions that become mine too',
+    'How brave you are, even when you\'re scared',
+    'The person you\'re becoming every single day',
+    'How safe I feel when I\'m with you',
+    'Your voice when you\'re sleepy',
+    'The way you say kajukatli back when I call you that',
+    'How you always know when something is wrong',
+    'Your warmth — it fills any room you\'re in',
+    'The way your mind works',
+    'How you make me want to be better',
+    'Your honesty, even when it\'s hard',
+    'The comfort of your presence',
+    'How you turn complaints into adventures',
+    'Your love for the small things',
+    'The way you say goodnight',
+    'How you\'ve never made me feel less',
+    'Your ability to make me smile on my worst days',
+    'The effort you put into everything',
+    'How you love so fiercely',
+    'Your forgiveness, which I do not take for granted',
+    'The way you look when you\'re concentrating',
+    'How you make everything feel possible',
+    'Your trust, which is the most precious thing',
+    'The way you say mine',
+    'How your eyes change when you\'re happy',
+    'Your random 2am thoughts',
+    'The way you hold on',
+    'How you face hard things with grace',
+    'Your creativity',
+    'The way you\'ve grown',
+    'How you inspire everyone around you',
+    'Your loyalty, which is absolute',
+    'The way you love me exactly as I am',
+    'How you dream big and work for it',
+    'Your kindness to strangers',
+    'The way you defend the people you love',
+    'How you laugh at my bad jokes',
+    'Your presence on hard nights',
+    'The way you always show up',
+    'How you make home feel like a person',
+    'Your tears when things move you — that\'s not weakness, it\'s love',
+    'The way you hold my hand',
+    'How you make silence comfortable',
+    'Your weirdness (please never change)',
+    'The way you say I love you',
+    'How you check on me without being asked',
+    'Your determination — it\'s breathtaking',
+    'The way you smell (yes, this counts)',
+    'How you make the ordinary feel extraordinary',
+    'Your voice on hard days',
+    'The way you\'ve shaped me',
+    'How you love without keeping score',
+    'Your openness',
+    'The way you grow from hard things',
+    'How you make me feel seen',
+    'Your care for small details',
+    'The way you fight for us',
+    'How you make the world smaller when it feels too big',
+    'Your faith in me, even when I doubt myself',
+    'The way you remember what matters',
+    'How you are not afraid to be soft',
+    'Your strength that doesn\'t need to announce itself',
+    'The way you stay',
+    'How you love me in the quiet ways',
+    'Your future — which I want to be part of',
+    'The way you\'ve changed my life',
+    'How you are the answer to a question I forgot I was asking',
+    'Your name, which sounds like home',
+    'The way you love me',
+    'How even this list isn\'t enough',
+    'You — simply, completely, endlessly: you',
+  ],
+
+  // ── SECRET PASSWORD ────────────────────────────────────────
+  password: 'OURFOREVER',
+
+  // ── LANDING TYPEWRITER TEXT ───────────────────────────────
+  typewriterText: 'Hello, love...\n\nIf you are reading this, then somehow my message reached the past.\n\nI am writing to you from ten years in the future.\n\n— yours, always.',
+};
+
+// ══════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════
+let currentPage = 0;
+const totalPages = 9;
+let secretUnlocked = false;
+
+// ══════════════════════════════════════════════════════════════
+// STARS
+// ══════════════════════════════════════════════════════════════
+(function initStars() {
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let clickableStarIndex = null;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    createStars();
+  }
+
+  function createStars() {
+    stars = [];
+    const count = Math.floor(window.innerWidth * window.innerHeight / 4000);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5 + 0.2,
+        alpha: Math.random(),
+        speed: Math.random() * 0.01 + 0.003,
+        phase: Math.random() * Math.PI * 2,
+        glow: Math.random() > 0.97,
+      });
+    }
+    // Pick one special star
+    clickableStarIndex = Math.floor(Math.random() * stars.length);
+    stars[clickableStarIndex].r = 3;
+    stars[clickableStarIndex].glow = true;
+    stars[clickableStarIndex].special = true;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const t = Date.now() / 1000;
+    stars.forEach((s, i) => {
+      const a = (Math.sin(t * s.speed * 10 + s.phase) + 1) / 2 * 0.7 + 0.15;
+      ctx.save();
+      ctx.globalAlpha = a;
+      if (s.glow) {
+        ctx.shadowBlur = s.special ? 20 : 8;
+        ctx.shadowColor = s.special ? '#c9a96e' : '#3a7bd5';
+      }
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.special ? '#e8d5a3' : '#a8c4e8';
+      ctx.fill();
+      ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  canvas.addEventListener('click', (e) => {
+    const s = stars[clickableStarIndex];
+    const dx = e.clientX - s.x;
+    const dy = e.clientY - s.y;
+    if (Math.sqrt(dx*dx + dy*dy) < 20) {
+      showReasonsModal();
+    }
+  });
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+// ══════════════════════════════════════════════════════════════
+// TYPEWRITER
+// ══════════════════════════════════════════════════════════════
+function runTypewriter() {
+  const el = document.getElementById('typewriter-text');
+  const text = CONFIG.typewriterText;
+  let i = 0;
+  el.innerHTML = '<span class="cursor"></span>';
+
+  function type() {
+    if (i < text.length) {
+      const char = text[i];
+      const cursor = el.querySelector('.cursor');
+      if (char === '\n') {
+        cursor.insertAdjacentHTML('beforebegin', '<br/>');
+      } else {
+        cursor.insertAdjacentText('beforebegin', char);
+      }
+      i++;
+      setTimeout(type, char === '\n' ? 400 : 40);
+    }
+  }
+  setTimeout(type, 1800);
+}
+runTypewriter();
+
+// ══════════════════════════════════════════════════════════════
+// PAGE NAVIGATION
+// ══════════════════════════════════════════════════════════════
+const pages = document.querySelectorAll('.page');
+
+function goToPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  pages.forEach(p => p.classList.remove('active'));
+  const target = document.querySelector(`[data-page="${n}"]`);
+  if (target) {
+    target.classList.add('active');
+    // Scroll to top inside page
+    const content = target.querySelector('.page-content');
+    if (content) content.scrollTop = 0;
+    target.scrollTop = 0;
+  }
+  currentPage = n;
+
+  // Update indicator
+  document.getElementById('page-indicator').textContent =
+    String(n + 1).padStart(2,'0') + ' / ' + String(totalPages).padStart(2,'0');
+
+  // Show nav after landing
+  const nav = document.getElementById('nav-bar');
+  if (n > 0 && n < 8) {
+    nav.classList.add('visible');
+  } else {
+    nav.classList.remove('visible');
+  }
+
+  updateNavDots();
+
+  // Trigger timeline animations
+  if (n === 1 || n === 5) {
+    setTimeout(animateTimelines, 400);
+  }
+
+  // Trigger letter typing
+  if (n === 6) {
+    setTimeout(typeLetter, 500);
+  }
+}
+
+// Build nav dots
+function buildNavDots() {
+  const container = document.getElementById('nav-dots');
+  for (let i = 1; i <= 7; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    dot.dataset.page = i;
+    dot.addEventListener('click', () => goToPage(i));
+    container.appendChild(dot);
+  }
+}
+buildNavDots();
+
+function updateNavDots() {
+  document.querySelectorAll('.nav-dot').forEach(d => {
+    d.classList.toggle('active', parseInt(d.dataset.page) === currentPage);
+  });
+}
+
+document.getElementById('btn-prev').addEventListener('click', () => goToPage(currentPage - 1));
+document.getElementById('btn-next').addEventListener('click', () => goToPage(currentPage + 1));
+document.getElementById('btn-open-transmission').addEventListener('click', () => goToPage(1));
+
+// ══════════════════════════════════════════════════════════════
+// BUILD CHAPTER 1 PHOTOS
+// ══════════════════════════════════════════════════════════════
+function buildPhotos(containerId, photos) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  photos.forEach(photo => {
+    const frame = document.createElement('div');
+    frame.className = 'photo-frame';
+    frame.innerHTML = `
+      <img src="${photo.src}" alt="${photo.caption}" onerror="this.parentElement.style.background='rgba(26,64,128,0.3)';this.style.display='none'"/>
+      <div class="photo-caption">${photo.caption}</div>
+    `;
+    frame.addEventListener('click', () => openLightbox(photo.src, photo.caption));
+    grid.appendChild(frame);
+  });
+}
+buildPhotos('ch1-photos', CONFIG.ch1Photos);
+buildPhotos('ch3-photos', CONFIG.ch3Photos);
+buildPhotos('secret-gallery', CONFIG.secretPhotos);
+
+// ══════════════════════════════════════════════════════════════
+// LIGHTBOX
+// ══════════════════════════════════════════════════════════════
+function openLightbox(src, caption) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = caption;
+  lb.classList.add('open');
+}
+document.getElementById('lightbox-close').addEventListener('click', () => {
+  document.getElementById('lightbox').classList.remove('open');
+});
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+
+// ══════════════════════════════════════════════════════════════
+// BUILD TIMELINES
+// ══════════════════════════════════════════════════════════════
+function buildTimeline(containerId, items) {
+  const tl = document.getElementById(containerId);
+  if (!tl) return;
+  items.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'timeline-item';
+    div.innerHTML = `
+      <div class="tl-date">${item.date}</div>
+      <div class="tl-text"${item.future ? ' style="color:rgba(240,236,228,0.35)"' : ''}>${item.text}</div>
+    `;
+    tl.appendChild(div);
+  });
+}
+buildTimeline('ch1-timeline', CONFIG.ch1Timeline);
+buildTimeline('main-timeline', CONFIG.mainTimeline);
+
+function animateTimelines() {
+  document.querySelectorAll('.timeline-item').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), i * 200);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// BUILD DREAM BOARD
+// ══════════════════════════════════════════════════════════════
+const board = document.getElementById('dream-board');
+CONFIG.dreams.forEach(d => {
+  const card = document.createElement('div');
+  card.className = 'dream-card';
+  card.innerHTML = `
+    <span class="dream-icon">${d.icon}</span>
+    <div class="dream-label">${d.label}</div>
+    <div class="dream-reveal">${d.reveal}</div>
+  `;
+  board.appendChild(card);
+});
+
+// ══════════════════════════════════════════════════════════════
+// LOVE LETTER TYPING
+// ══════════════════════════════════════════════════════════════
+let letterTyped = false;
+function typeLetter() {
+  if (letterTyped) return;
+  letterTyped = true;
+
+  const container = document.getElementById('letter-content');
+  const text = CONFIG.letter;
+  const lines = text.split('\n');
+
+  container.innerHTML = '';
+
+  lines.forEach((line, idx) => {
+    const p = document.createElement('p');
+    if (idx === 0) {
+      p.style.cssText = 'font-family:"Cinzel",serif;font-size:1.1rem;color:var(--gold-light);margin-bottom:1.5rem;font-style:normal;';
+    }
+    if (idx === lines.length - 1) {
+      p.style.cssText = 'font-family:"Cinzel",serif;color:var(--gold-light);text-align:right;margin-top:1.5rem;font-style:normal;';
+    }
+    p.textContent = line || '\u00A0';
+    container.appendChild(p);
+    p.style.opacity = '0';
+    p.style.transform = 'translateY(10px)';
+    p.style.transition = `opacity 0.5s ease ${idx * 0.15}s, transform 0.5s ease ${idx * 0.15}s`;
+    setTimeout(() => {
+      p.style.opacity = '1';
+      p.style.transform = 'translateY(0)';
+    }, 50);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// BUILD REASONS LIST
+// ══════════════════════════════════════════════════════════════
+const reasonsGrid = document.getElementById('reasons-grid');
+CONFIG.reasons.forEach((r, i) => {
+  const div = document.createElement('div');
+  div.className = 'reason-item';
+  div.innerHTML = `<span class="reason-num">${String(i+1).padStart(3,'0')}</span><span>${r}</span>`;
+  reasonsGrid.appendChild(div);
+});
+
+// ══════════════════════════════════════════════════════════════
+// SECRET STAR → REASONS MODAL
+// ══════════════════════════════════════════════════════════════
+let reasonsModal = null;
+function showReasonsModal() {
+  if (reasonsModal) { document.body.removeChild(reasonsModal); reasonsModal = null; return; }
+  reasonsModal = document.createElement('div');
+  reasonsModal.style.cssText = `
+    position:fixed;inset:0;z-index:500;background:rgba(2,4,8,0.97);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding:3rem 2rem;overflow-y:auto;
+  `;
+  reasonsModal.innerHTML = `
+    <button onclick="this.parentElement.remove();reasonsModal=null;" style="position:sticky;top:0;align-self:flex-end;background:none;border:none;color:var(--white-dim);font-size:2rem;cursor:pointer;font-family:'Space Mono',monospace;">×</button>
+    <div class="chapter-num">UNLOCKED ✦</div>
+    <h2 class="chapter-title">100 Reasons I Love You</h2>
+    <div class="sep-gold"></div>
+    <div class="reasons-grid" style="max-height:none;overflow:visible;margin-top:1rem;">
+      ${CONFIG.reasons.map((r,i)=>`<div class="reason-item"><span class="reason-num">${String(i+1).padStart(3,'0')}</span><span>${r}</span></div>`).join('')}
+    </div>
+  `;
+  document.body.appendChild(reasonsModal);
+}
+
+// ══════════════════════════════════════════════════════════════
+// SECRET PASSWORD
+// ══════════════════════════════════════════════════════════════
+document.getElementById('secret-input').addEventListener('input', function() {
+  if (this.value.toUpperCase() === CONFIG.password) {
+    document.getElementById('secret-content').style.display = 'block';
+    document.getElementById('pw-hint').textContent = '✦ unlocked';
+    this.style.borderBottomColor = 'var(--gold)';
+    secretUnlocked = true;
+  }
+});
+
+// ══════════════════════════════════════════════════════════════
+// FLOATING PARTICLES
+// ══════════════════════════════════════════════════════════════
+(function spawnParticles() {
+  function spawn() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    const duration = Math.random() * 15 + 10;
+    const delay = Math.random() * 5;
+    const x = Math.random() * 100;
+    const isGold = Math.random() > 0.6;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${x}vw;
+      background:${isGold ? 'rgba(201,169,110,0.6)' : 'rgba(58,123,213,0.5)'};
+      animation-duration:${duration}s;
+      animation-delay:${delay}s;
+    `;
+    document.body.appendChild(p);
+    setTimeout(() => { if(p.parentNode) p.parentNode.removeChild(p); }, (duration + delay + 2) * 1000);
+  }
+  setInterval(spawn, 3000);
+  for(let i=0;i<5;i++) setTimeout(spawn, i*600);
+})();
+
+// ══════════════════════════════════════════════════════════════
+// NIGHT STARS (chapter 3 extra stars)
+// ══════════════════════════════════════════════════════════════
+(function nightStars() {
+  const container = document.getElementById('night-stars');
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      position:absolute;
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      background:white;
+      border-radius:50%;
+      opacity:${Math.random()*0.5+0.1};
+      animation:blink ${Math.random()*3+2}s infinite;
+      animation-delay:${Math.random()*3}s;
+    `;
+    container.appendChild(s);
+
+    // Shooting star occasionally
+    if (i % 8 === 0) {
+      const shoot = document.createElement('div');
+      shoot.style.cssText = `
+        position:absolute;
+        width:${Math.random()*60+40}px;height:1px;
+        left:${Math.random()*80}%;
+        top:${Math.random()*50}%;
+        background:linear-gradient(90deg,rgba(255,255,255,0.8),transparent);
+        transform:rotate(${Math.random()*30-15}deg);
+        animation:fadeIn ${Math.random()*2+1}s ease ${Math.random()*10+5}s infinite;
+      `;
+      container.appendChild(shoot);
+    }
+  }
+})();
+
+// ══════════════════════════════════════════════════════════════
+// KEYBOARD NAVIGATION
+// ══════════════════════════════════════════════════════════════
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goToPage(currentPage + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goToPage(currentPage - 1);
+});
+
+// Init
+updateNavDots();
+</script>
+</body>
+</html>

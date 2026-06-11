@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OM&SM — CMA Inter Revision | Paper 9</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #14171f;
+    --border: #1e2330;
+    --accent-a: #3b82f6;
+    --accent-b: #f59e0b;
+    --accent-c: #10b981;
+    --accent-d: #ef4444;
+    --accent-e: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --tag-bg: #1e2a3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ─── TOP STRIP ─── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .badge { font-family: 'IBM Plex Mono', monospace; font-size: 10px; background: var(--accent-a); color: #fff; padding: 2px 8px; border-radius: 3px; }
+  .title { font-size: 15px; font-weight: 700; letter-spacing: .3px; }
+  .subtitle { font-size: 11px; color: var(--muted); }
+  .progress-wrap { display: flex; gap: 6px; align-items: center; }
+  .prog-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); cursor: pointer; transition: background .2s; }
+  .prog-dot.active { background: var(--accent-a); }
+
+  /* ─── LAYOUT ─── */
+  .layout { display: flex; min-height: calc(100vh - 52px); }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px; flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    position: sticky; top: 52px;
+    height: calc(100vh - 52px);
+    overflow-y: auto;
+  }
+  .sidebar-section { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 1.2px; color: var(--muted); padding: 10px 16px 4px; text-transform: uppercase; }
+  .nav-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 16px; cursor: pointer; font-size: 12px; font-weight: 500;
+    border-left: 2px solid transparent; transition: all .15s; color: var(--muted);
+  }
+  .nav-item:hover { color: var(--text); background: rgba(255,255,255,.03); }
+  .nav-item.active { color: var(--text); border-left-color: var(--accent-a); background: rgba(59,130,246,.08); }
+  .nav-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* MAIN */
+  .main { flex: 1; padding: 24px; overflow-y: auto; max-width: 900px; }
+
+  /* MODULE PANELS */
+  .module { display: none; }
+  .module.active { display: block; }
+
+  .module-header { margin-bottom: 20px; }
+  .module-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--accent-a); letter-spacing: 1px; margin-bottom: 6px; }
+  .module-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .module-desc { font-size: 13px; color: var(--muted); max-width: 600px; }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  @media (max-width: 640px) { .card-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .card-title {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .8px;
+    color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .card-title::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+  .c-blue .card-title::before { background: var(--accent-a); }
+  .c-amber .card-title::before { background: var(--accent-b); }
+  .c-green .card-title::before { background: var(--accent-c); }
+  .c-red .card-title::before { background: var(--accent-d); }
+  .c-purple .card-title::before { background: var(--accent-e); }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: #0a0c12;
+    border: 1px solid var(--accent-a);
+    border-left-width: 3px;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #93c5fd;
+    line-height: 1.9;
+  }
+
+  /* KEY POINT LIST */
+  ul.kp { list-style: none; padding: 0; }
+  ul.kp li { padding: 4px 0 4px 16px; position: relative; font-size: 13px; color: var(--text); }
+  ul.kp li::before { content: '›'; position: absolute; left: 0; color: var(--accent-a); }
+
+  /* COMPARISON TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 10px 0; }
+  .comp-table th { background: #1a1e2a; color: var(--muted); font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .5px; padding: 8px 10px; text-align: left; border: 1px solid var(--border); }
+  .comp-table td { padding: 7px 10px; border: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+  .comp-table tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+
+  /* HIGHLIGHT BOX */
+  .hl {
+    padding: 10px 14px; border-radius: 6px; margin: 8px 0; font-size: 13px;
+  }
+  .hl-blue { background: rgba(59,130,246,.1); border-left: 3px solid var(--accent-a); }
+  .hl-amber { background: rgba(245,158,11,.1); border-left: 3px solid var(--accent-b); }
+  .hl-green { background: rgba(16,185,129,.1); border-left: 3px solid var(--accent-c); }
+  .hl-red { background: rgba(239,68,68,.1); border-left: 3px solid var(--accent-d); }
+  .hl-purple { background: rgba(167,139,250,.1); border-left: 3px solid var(--accent-e); }
+
+  /* SECTION DIVIDER */
+  .section { margin-bottom: 24px; }
+  .section-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* BCG VISUAL */
+  .bcg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; font-size: 12px; }
+  .bcg-cell { padding: 14px; }
+  .bcg-cell strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .bcg-cell span { color: var(--muted); font-size: 11px; }
+  .bcg-star { background: rgba(16,185,129,.15); }
+  .bcg-qm { background: rgba(245,158,11,.15); }
+  .bcg-cow { background: rgba(59,130,246,.15); }
+  .bcg-dog { background: rgba(239,68,68,.15); }
+
+  /* PERT TIME */
+  .pert-formula { background: #0a0c12; border: 1px solid var(--accent-e); border-left-width: 3px; border-radius: 6px; padding: 12px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #c4b5fd; margin: 8px 0; line-height: 2; }
+
+  /* TAG */
+  .tag { display: inline-block; background: var(--tag-bg); border: 1px solid var(--border); border-radius: 3px; font-size: 10px; font-family: 'IBM Plex Mono', monospace; padding: 1px 6px; color: var(--muted); margin: 2px; }
+
+  /* FLOAT TABLE */
+  .float-block { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin: 8px 0; }
+  .float-block h4 { font-size: 12px; margin-bottom: 6px; color: var(--accent-e); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge">CMA INTER</span>
+        <span class="title">Paper 9 — OM&SM</span>
+      </div>
+      <div class="subtitle">Exam Revision · All Modules · Syllabus 2022</div>
+    </div>
+  </div>
+  <div class="progress-wrap" id="dots"></div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">Section A · Operations</div>
+    <div class="nav-item active" onclick="show('m1')" id="nav-m1"><span class="nav-dot" style="background:#3b82f6"></span>M1 · Introduction</div>
+    <div class="nav-item" onclick="show('m2')" id="nav-m2"><span class="nav-dot" style="background:#f59e0b"></span>M2 · Operations Planning</div>
+    <div class="nav-item" onclick="show('m3')" id="nav-m3"><span class="nav-dot" style="background:#10b981"></span>M3 · Design & Control</div>
+    <div class="nav-item" onclick="show('m4')" id="nav-m4"><span class="nav-dot" style="background:#ef4444"></span>M4 · OR / PPC</div>
+    <div class="nav-item" onclick="show('m5')" id="nav-m5"><span class="nav-dot" style="background:#a78bfa"></span>M5 · Productivity & TQM</div>
+    <div class="nav-item" onclick="show('m6')" id="nav-m6"><span class="nav-dot" style="background:#3b82f6"></span>M6 · Project Mgmt</div>
+    <div class="nav-item" onclick="show('m7')" id="nav-m7"><span class="nav-dot" style="background:#f59e0b"></span>M7 · Maintenance</div>
+
+    <div class="sidebar-section">Section B · Strategy</div>
+    <div class="nav-item" onclick="show('m8')" id="nav-m8"><span class="nav-dot" style="background:#10b981"></span>M8 · Strategic Intro</div>
+    <div class="nav-item" onclick="show('m9')" id="nav-m9"><span class="nav-dot" style="background:#ef4444"></span>M9 · Analysis & Planning</div>
+    <div class="nav-item" onclick="show('m10')" id="nav-m10"><span class="nav-dot" style="background:#a78bfa"></span>M10 · Implementation</div>
+    <div class="nav-item" onclick="show('m11')" id="nav-m11"><span class="nav-dot" style="background:#3b82f6"></span>M11 · Digital Strategy</div>
+  </nav>
+
+  <main class="main">
+
+    <!-- ══════════════ MODULE 1 ══════════════ -->
+    <div class="module active" id="m1">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 1 · 5% WEIGHTAGE</div>
+        <div class="module-title">Introduction to Operations Management</div>
+        <div class="module-desc">Scope, objectives, functions and recent trends in OM.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">What is OM?</div>
+        <div class="hl hl-blue">Operations Management = managing systems/processes that <strong>create goods and/or provide services</strong> through conversion of inputs → outputs. Encompass all activities acquiring raw inputs, processing them into consumable products/services.</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">TWIN OBJECTIVES</div>
+            <ul class="kp">
+              <li><strong>Customer Service:</strong> Right thing, right price, right time</li>
+              <li><strong>Resource Utilisation:</strong> Effective use of men, machines, materials</li>
+              <li>Conflict always exists → must balance both</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">SCOPE (8 KEY ACTIVITIES)</div>
+            <ul class="kp">
+              <li>Location of Facilities</li>
+              <li>Plant Layout & Material Handling</li>
+              <li>Product Design</li>
+              <li>Process Design</li>
+              <li>Production Planning & Control</li>
+              <li>Quality Control</li>
+              <li>Materials Management</li>
+              <li>Maintenance Management</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Recent Trends (12 Key Points)</div>
+        <div class="card-grid">
+          <div class="card c-green">
+            <div class="card-title">OPERATIONS TRENDS</div>
+            <ul class="kp">
+              <li>Global Market Place</li>
+              <li>Production/Operations Strategy alignment</li>
+              <li>TQM for customer satisfaction</li>
+              <li>Flexibility (Agile Manufacturing)</li>
+              <li>Time Reduction — shorter lead times</li>
+              <li>Technology & Automation</li>
+            </ul>
+          </div>
+          <div class="card c-red">
+            <div class="card-title">MORE TRENDS</div>
+            <ul class="kp">
+              <li>Worker Involvement / Empowerment / Quality Circles</li>
+              <li>Re-engineering (clean slate approach)</li>
+              <li>Environmental Issues / Green Ops</li>
+              <li>Corporate Downsizing / Right Sizing</li>
+              <li>Supply-Chain Management</li>
+              <li>Lean Production (minimal waste, high volume)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="hl hl-amber"><strong>Production Mgmt vs Operations Mgmt:</strong> Production Mgmt → tangible goods. Operations Mgmt → broader, includes intangible services (banks, airlines, hospitals, etc.). OM is the modern/evolved term.</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 2 ══════════════ -->
+    <div class="module" id="m2">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 2 · 5% WEIGHTAGE</div>
+        <div class="module-title">Operations Planning</div>
+        <div class="module-desc">Forecasting · Capacity · Facility · Aggregate Planning · MRP · EBQ</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Demand Forecasting</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">FORECAST HORIZONS</div>
+            <ul class="kp">
+              <li><strong>Short:</strong> Weeks to 2 months → inventory, workloads, overtime</li>
+              <li><strong>Medium:</strong> 3–6 months → budgets, capacity adjustments</li>
+              <li><strong>Long:</strong> 1–15 years → capex, manpower, R&D</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">METHODS</div>
+            <ul class="kp">
+              <li><strong>Qualitative:</strong> Delphi, Sales Force Composite, Consumer Panel Survey</li>
+              <li><strong>Quantitative:</strong> Regression, Time Series</li>
+            </ul>
+          </div>
+        </div>
+        <div class="hl hl-green"><strong>Time Series 4 Components:</strong> Trend (T) + Seasonality (S) + Cyclical (C) + Irregular (I)<br>Additive: Y = T+S+C+I &nbsp;|&nbsp; Multiplicative: Y = T×S×C×I (more common in practice)</div>
+        <div class="formula-box">
+// SIMPLE REGRESSION: Y = a + bX
+b = (ΣXY - n·X̄·Ȳ) / (ΣX² - n·X̄²)
+a = Ȳ - b·X̄
+
+// MOVING AVERAGE (n periods):
+Ft = (At-1 + At-2 + ... + At-n) / n
+
+// WEIGHTED MOVING AVERAGE:
+Ft = Σ(wt-i × At-i)   [weights sum = 1, heaviest on recent]
+
+// TREND EQUATION: Ft = a + bt
+b = (nΣtY - Σt·ΣY) / (nΣt² - (Σt)²)
+a = (ΣY - b·Σt) / n
+
+// SEASONAL RELATIVE = Quarter Average / Overall Average × 100
+// Seasonalised Forecast = Trend Forecast × Seasonal Relative
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Capacity Planning</div>
+        <div class="hl hl-blue"><strong>Capacity</strong> = max output rate of a facility. <strong>Design capacity</strong> = theoretical max. <strong>Effective capacity</strong> = what's realistically achievable.</div>
+        <div class="formula-box">
+Efficiency = Actual Output / Effective Capacity × 100
+Utilisation = Actual Output / Design Capacity × 100
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Aggregate Planning</div>
+        <div class="hl hl-amber">Intermediate-range (3–18 months) production planning to match supply with demand at minimum cost. Decisions on workforce levels, production rates, inventory levels.</div>
+        <div class="card-grid">
+          <div class="card c-green">
+            <div class="card-title">DEMAND-SIDE STRATEGIES</div>
+            <ul class="kp">
+              <li>Pricing (discount off-peak)</li>
+              <li>Advertising & Promotion</li>
+              <li>Back-ordering / Reservations</li>
+              <li>Develop complementary products</li>
+            </ul>
+          </div>
+          <div class="card c-red">
+            <div class="card-title">SUPPLY-SIDE STRATEGIES</div>
+            <ul class="kp">
+              <li>Hire/Layoff workers</li>
+              <li>Overtime/Undertime</li>
+              <li>Part-time workers</li>
+              <li>Subcontracting</li>
+              <li>Inventory build-up/drawdown</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">MRP & MRP II</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">MRP I (MATERIAL REQUIREMENTS PLANNING)</div>
+            <ul class="kp">
+              <li>For <strong>dependent demand</strong> items</li>
+              <li>Inputs: Master Schedule (MPS) + Bill of Materials (BOM) + Inventory Records</li>
+              <li>Answers: WHAT to order, HOW MUCH, WHEN</li>
+              <li>Explodes MPS into component requirements</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">MRP II (MANUFACTURING RESOURCE PLANNING)</div>
+            <ul class="kp">
+              <li>Extension of MRP I</li>
+              <li>Integrates finance, engineering, sales, marketing</li>
+              <li>MRP I = material priorities. CRP = capacity (time)</li>
+              <li>MRP II integrates both material & capacity + financial data</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">EOQ / EBQ Formulas ⭐ HIGH PRIORITY</div>
+        <div class="formula-box">
+// ECONOMIC ORDER QUANTITY (EOQ) / EBQ / ELS / EMQ:
+EOQ = √(2AS / C)
+  A = Annual demand (units)
+  S = Setup/Ordering cost per order
+  C = Carrying cost per unit per annum (or = Purchase price × holding %)
+
+// ECONOMIC RUN LENGTH (ERL) — when firm manufactures itself:
+ERL = √(2AS / C(1 - d/p))
+  d = demand rate, p = production rate
+
+// INVENTORY LEVELS:
+Re-order Level       = Max usage × Max lead time
+Min Stock Level      = Re-order Level - (Normal usage × Normal lead time)
+Max Stock Level      = Re-order Level + EOQ - (Min usage × Min lead time)
+Average Stock        = Min Stock + EOQ/2
+
+// TOTAL COST:
+TC = (A/Q)×S + (Q/2)×C + Purchase cost
+  Q = Order quantity
+
+// QUANTITY DISCOUNT TEST:
+Compute TC at EOQ and at each price-break quantity.
+Choose lowest TC that is feasible within the quantity range.
+        </div>
+        <div class="hl hl-green">💡 Key logic: Setup cost ↓ as lot size ↑ | Holding cost ↑ as lot size ↑ | EOQ = where these two costs are equal (total cost minimised).</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 3 ══════════════ -->
+    <div class="module" id="m3">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 3 · 5% WEIGHTAGE</div>
+        <div class="module-title">Designing of Operational Systems and Control</div>
+        <div class="module-desc">Product Design · Process Design · Product Life Cycle · Design Thinking</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Product Life Cycle (PLC)</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">4 STAGES</div>
+            <ul class="kp">
+              <li><strong>Introduction:</strong> High cost, low sales, losses, heavy promotion</li>
+              <li><strong>Growth:</strong> Rising sales, profits appear, competition enters</li>
+              <li><strong>Maturity:</strong> Peak sales, profits decline, market saturated</li>
+              <li><strong>Decline:</strong> Sales fall, product discontinued or redesigned</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">PROCESS TYPES</div>
+            <ul class="kp">
+              <li><strong>Job Production:</strong> One-off, unique, high skill — e.g. ship building</li>
+              <li><strong>Batch Production:</strong> Groups of items, flexible — e.g. bakery</li>
+              <li><strong>Mass Production:</strong> Continuous, standardised, low cost — e.g. cars</li>
+              <li><strong>Flow/Continuous:</strong> Non-stop, capital intensive — e.g. oil refinery</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Design Thinking (5 Stages)</div>
+        <div class="hl hl-purple"><strong>Empathise → Define → Ideate → Prototype → Test</strong><br>Human-centred approach. Start with understanding user problems before jumping to solutions.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Facility Layout Types</div>
+        <table class="comp-table">
+          <tr><th>Layout</th><th>Basis</th><th>Best For</th><th>Key Feature</th></tr>
+          <tr><td>Product Layout</td><td>Sequence of operations</td><td>Mass production</td><td>Assembly line, low flexibility</td></tr>
+          <tr><td>Process Layout</td><td>Similar machines grouped</td><td>Job/batch production</td><td>High flexibility, high WIP</td></tr>
+          <tr><td>Fixed Position</td><td>Product stays, workers move</td><td>Large unique items</td><td>Ships, buildings</td></tr>
+          <tr><td>Cellular Layout</td><td>Group technology</td><td>Family of parts</td><td>GT cells, JIT compatible</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 4 ══════════════ -->
+    <div class="module" id="m4">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 4 · 20% WEIGHTAGE — MOST IMPORTANT</div>
+        <div class="module-title">OR — Production Planning & Control</div>
+        <div class="module-desc">LPP · Transportation · Assignment · Scheduling · Queuing · Simulation · Lean · JIT</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Linear Programming (LPP) ⭐</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">STRUCTURE</div>
+            <ul class="kp">
+              <li><strong>Objective Function:</strong> Maximise or Minimise Z</li>
+              <li><strong>Constraints:</strong> Resource limitations (≤, ≥, =)</li>
+              <li><strong>Non-negativity:</strong> x₁, x₂ ≥ 0</li>
+              <li><strong>Solution:</strong> Lies at corner points of feasible region</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">SIMPLEX METHOD — KEY STEPS</div>
+            <ul class="kp">
+              <li>Add Slack Variables (for ≤ constraints)</li>
+              <li>Set up initial tableau (Cj, CB, basis, RHS, MR)</li>
+              <li>Identify entering variable: most negative (Zj - Cj)</li>
+              <li>Identify leaving variable: min ratio (RHS / key col)</li>
+              <li>Pivot: new key row = old key row ÷ key element</li>
+              <li>Stop when all (Zj - Cj) ≥ 0</li>
+            </ul>
+          </div>
+        </div>
+        <div class="formula-box">
+// SIMPLEX ITERATIONS:
+New Key Row   = Old Key Row / Key Element
+Other Row(i)  = Old Row(i) - [FR × New Key Row]
+FR (Fixed Ratio) = Element in Key Column of that row / Key Element
+
+Zj = Σ(CB × column values)
+(Zj - Cj): optimal when all ≤ 0 (maximisation)
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Transportation Problem ⭐</div>
+        <div class="card-grid">
+          <div class="card c-green">
+            <div class="card-title">INITIAL BFS METHODS</div>
+            <ul class="kp">
+              <li><strong>North West Corner:</strong> Start top-left, satisfy row/col sequentially</li>
+              <li><strong>Least Cost (Matrix Minima):</strong> Pick cell with lowest cost first</li>
+              <li><strong>Vogel's Approximation (VAM):</strong> Best initial solution — compute penalty (diff between 2 lowest costs) for each row/col, allocate to lowest cost in max penalty row/col</li>
+            </ul>
+          </div>
+          <div class="card c-red">
+            <div class="card-title">OPTIMALITY CHECK — MODI / UV METHOD</div>
+            <ul class="kp">
+              <li>Assign Ui (row) and Vj (col) values: Ui + Vj = Cij for occupied cells</li>
+              <li>Opportunity cost for empty cell = Cij - Ui - Vj</li>
+              <li>If all opportunity costs ≥ 0 → optimal</li>
+              <li>Else: enter cell with most negative, form loop, reallocate θ units</li>
+              <li><strong>Degeneracy:</strong> Allocations < m+n-1; add ε to a cell</li>
+            </ul>
+          </div>
+        </div>
+        <div class="hl hl-amber">Balanced problem: Σ Supply = Σ Demand. If unbalanced → add dummy row/col with 0 cost. Maximisation → convert to minimisation by subtracting each element from max value.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Assignment Problem ⭐</div>
+        <div class="hl hl-blue">Special case of transportation — one job per person/machine. Uses <strong>Hungarian Method.</strong></div>
+        <div class="formula-box">
+HUNGARIAN METHOD:
+1. Row reduction: subtract row minimum from each element in row
+2. Col reduction: subtract col minimum from each remaining element
+3. Cover all zeros with minimum lines
+4. If lines = n → optimal assignment found
+5. Else: find smallest uncovered element (k)
+   — Subtract k from uncovered elements
+   — Add k to elements at intersection of cover lines
+   — Repeat from step 3
+
+For Maximisation → Convert: subtract all elements from maximum element first.
+For Unbalanced → add dummy row/col with 0 cost/profit.
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Scheduling & Queuing</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">SEQUENCING RULES (n JOBS, 1 MACHINE)</div>
+            <ul class="kp">
+              <li><strong>FCFS:</strong> First Come First Served</li>
+              <li><strong>SPT:</strong> Shortest Processing Time → minimises avg flow time</li>
+              <li><strong>EDD:</strong> Earliest Due Date → minimises max lateness</li>
+              <li><strong>LPT:</strong> Longest Processing Time</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">QUEUING MODEL (M/M/1)</div>
+            <ul class="kp">
+              <li>λ = arrival rate, μ = service rate</li>
+              <li>ρ = λ/μ (traffic intensity, must be &lt; 1)</li>
+              <li>Ls = λ/(μ-λ) → avg customers in system</li>
+              <li>Lq = λ²/[μ(μ-λ)] → avg in queue</li>
+              <li>Ws = 1/(μ-λ) → avg time in system</li>
+              <li>Wq = λ/[μ(μ-λ)] → avg wait in queue</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Lean Operations & JIT</div>
+        <div class="card-grid">
+          <div class="card c-green">
+            <div class="card-title">LEAN — 7 WASTES (TIMWOOD)</div>
+            <ul class="kp">
+              <li><strong>T</strong>ransport, <strong>I</strong>nventory, <strong>M</strong>otion</li>
+              <li><strong>W</strong>aiting, <strong>O</strong>verproduction, <strong>O</strong>ver-processing</li>
+              <li><strong>D</strong>efects</li>
+              <li>Rooted in Toyota Production System (TPS)</li>
+            </ul>
+          </div>
+          <div class="card c-red">
+            <div class="card-title">JIT OBJECTIVES</div>
+            <ul class="kp">
+              <li>Produce right quality, right place, right time</li>
+              <li>Inventory reduction at all stages</li>
+              <li>Quality improvement (Jidoka)</li>
+              <li>Lead time reduction</li>
+              <li>Vendor control improvement</li>
+              <li>Continuous improvement (Kaizen)</li>
+              <li>Total Preventive Maintenance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Work Study (Time & Motion)</div>
+        <div class="formula-box">
+Normal Time  = Observed Time × Performance Rating / 100
+Standard Time = Normal Time × (1 + Allowance%)
+
+Or: Standard Time = Normal Time / (1 - Allowance%)
+
+Performance Rating: 100 = standard; >100 = above standard; <100 = below standard
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 5 ══════════════ -->
+    <div class="module" id="m5">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 5 · 5% WEIGHTAGE</div>
+        <div class="module-title">Productivity Management & Quality Management</div>
+        <div class="module-desc">Productivity Index · TQM · Six Sigma · ISO · Quality Tools</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Productivity</div>
+        <div class="formula-box">
+Productivity = Output / Input
+
+Productivity Index (PI) = (Current Period Productivity) / (Base Period Productivity) × 100
+
+Total Factor Productivity = Net Output / (Labour + Capital + Material + Energy inputs)
+
+Partial Productivity = Output / Single Input (e.g., Labour productivity = Output/Labour hours)
+        </div>
+        <div class="hl hl-blue"><strong>5 Key Aspects of Productivity:</strong> Efficiency · Effectiveness · Quality · Profitability · Innovation</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">TQM — Total Quality Management</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">TQM ESSENTIALS</div>
+            <ul class="kp">
+              <li><strong>Customer focus</strong> — external & internal</li>
+              <li><strong>Continuous improvement</strong> (Kaizen)</li>
+              <li><strong>Employee involvement</strong> (Quality Circles)</li>
+              <li><strong>Process approach</strong></li>
+              <li><strong>Data-driven decisions</strong></li>
+              <li>Top management commitment essential</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">7 BASIC QUALITY TOOLS</div>
+            <ul class="kp">
+              <li>Check Sheet</li>
+              <li>Histogram</li>
+              <li>Pareto Chart (80/20 rule)</li>
+              <li>Cause & Effect (Fishbone/Ishikawa)</li>
+              <li>Scatter Diagram</li>
+              <li>Control Chart</li>
+              <li>Flow Chart / Process Map</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Six Sigma & ISO</div>
+        <div class="card-grid">
+          <div class="card c-green">
+            <div class="card-title">SIX SIGMA</div>
+            <ul class="kp">
+              <li>3.4 defects per million opportunities</li>
+              <li>DMAIC: Define → Measure → Analyse → Improve → Control</li>
+              <li>DMADV (for new processes): Define → Measure → Analyse → Design → Verify</li>
+              <li>Belt structure: Green, Black, Master Black Belt</li>
+            </ul>
+          </div>
+          <div class="card c-purple">
+            <div class="card-title">ISO 9000 FAMILY</div>
+            <ul class="kp">
+              <li>ISO 9001: Quality Management System requirements</li>
+              <li>ISO 9000: Fundamentals & vocabulary</li>
+              <li>ISO 9004: Performance improvement guidance</li>
+              <li>ISO 14001: Environmental Management</li>
+              <li>8 Principles: Customer focus, Leadership, People involvement, Process approach, System approach, Continual improvement, Factual decision making, Supplier relations</li>
+            </ul>
+          </div>
+        </div>
+        <div class="hl hl-amber"><strong>Quality Costs:</strong> Prevention Costs + Appraisal Costs + Internal Failure Costs + External Failure Costs. Investing in Prevention reduces Failure costs significantly.</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 6 ══════════════ -->
+    <div class="module" id="m6">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 6 · 15% WEIGHTAGE — HIGH PRIORITY</div>
+        <div class="module-title">Project Management, Monitoring & Control</div>
+        <div class="module-desc">Gantt Charts · PERT · CPM · Project Life Cycle · MS Project</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Project Life Cycle (5 Phases)</div>
+        <div class="hl hl-blue"><strong>1. Initiation</strong> → Project Charter (goals, scope, budget, risks) | <strong>2. Planning</strong> → WBS, schedule, resources, risk plan | <strong>3. Quality Management</strong> → QA/QC | <strong>4. Execution & Monitoring</strong> → actual work + progress control | <strong>5. Closure</strong> → deliverables, post-mortem, documentation</div>
+        <div class="hl hl-amber"><strong>3 Primary Constraints:</strong> Time · Cost · Scope (+ Quality) — the project triangle.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Gantt Chart</div>
+        <div class="hl hl-green">Horizontal bar chart. X-axis = time. Y-axis = activities. Length of bar = duration. Simple, visual but cannot show interdependencies. <strong>Work Schedule</strong> (tasks) vs <strong>Load Chart</strong> (work centres).</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Network Analysis — Key Terminology</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">TERMS</div>
+            <ul class="kp">
+              <li><strong>Activity:</strong> Time-consuming task → shown as arrow →</li>
+              <li><strong>Event:</strong> Start/end of activity → shown as circle ○</li>
+              <li><strong>Dummy Activity:</strong> No time/resource, dashed arrow — shows dependency only</li>
+              <li><strong>Predecessor:</strong> Must complete before activity starts</li>
+              <li><strong>Merge Event:</strong> 2+ activities end here</li>
+              <li><strong>Burst Event:</strong> 2+ activities start here</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">FLOAT TYPES ⭐</div>
+            <div class="float-block">
+              <h4>Total Float</h4>
+              <div style="font-family:monospace;font-size:11px;color:#93c5fd">TF = LFT(head) - EST(tail) - Duration</div>
+              <p style="font-size:11px;margin-top:4px">Max delay without affecting project duration.</p>
+            </div>
+            <div class="float-block">
+              <h4>Free Float</h4>
+              <div style="font-family:monospace;font-size:11px;color:#93c5fd">FF = TF - Head Event Slack</div>
+              <p style="font-size:11px;margin-top:4px">Delay without affecting <em>successor</em> activity's EST.</p>
+            </div>
+            <div class="float-block">
+              <h4>Independent Float</h4>
+              <div style="font-family:monospace;font-size:11px;color:#93c5fd">IF = FF - Tail Event Slack</div>
+              <p style="font-size:11px;margin-top:4px">Delay without affecting any other activity.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">CPM vs PERT ⭐ — Exam Favourite</div>
+        <table class="comp-table">
+          <tr><th>Aspect</th><th>CPM</th><th>PERT</th></tr>
+          <tr><td>Time estimates</td><td>Single (deterministic)</td><td>Three estimates (probabilistic)</td></tr>
+          <tr><td>Best for</td><td>Repetitive, known projects</td><td>Non-repetitive, R&D, defence</td></tr>
+          <tr><td>Focus</td><td>Activity based</td><td>Event based</td></tr>
+          <tr><td>Time-Cost</td><td>Establishes time-cost relationship</td><td>Not concerned with cost</td></tr>
+          <tr><td>Statistics</td><td>Cannot be analysed statistically</td><td>Can be analysed statistically</td></tr>
+          <tr><td>Crashing</td><td>Yes — cost-time trade-off</td><td>No explicit crashing</td></tr>
+        </table>
+
+        <div class="pert-formula">
+// PERT TIME FORMULAS:
+te (Expected time) = (t₀ + 4·tm + tp) / 6
+  t₀ = optimistic, tm = most likely, tp = pessimistic
+
+Variance of activity  σ² = [(tp - t₀) / 6]²
+Std deviation         σ  = (tp - t₀) / 6
+
+// CRITICAL PATH:
+Longest path in network = minimum project duration
+All activities on critical path have ZERO total float
+Slack of event = LFT - EFT
+
+// PROJECT VARIANCE = Σ variances of critical activities
+// Z score for probability = (Target date - Expected date) / √(Project variance)
+        </div>
+
+        <div class="hl hl-green"><strong>CPM Crashing:</strong> Crash cost per period = (Crash cost - Normal cost) / (Normal time - Crash time). Crash activities with lowest crash cost per period first.</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 7 ══════════════ -->
+    <div class="module" id="m7">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 7 · 5% WEIGHTAGE</div>
+        <div class="module-title">Economics of Maintenance & Spares Management</div>
+        <div class="module-desc">Breakdown · Preventive · Routine Maintenance · Machine Replacement</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Types of Maintenance</div>
+        <table class="comp-table">
+          <tr><th>Type</th><th>When</th><th>Nature</th><th>Pros/Cons</th></tr>
+          <tr><td><strong>Breakdown (Corrective)</strong></td><td>After failure</td><td>Reactive</td><td>✓ Low prep cost. ✗ Lost production, high repair cost, random failure</td></tr>
+          <tr><td><strong>Preventive</strong></td><td>Before failure (scheduled)</td><td>Proactive</td><td>✓ Fewer breakdowns, better quality, longer machine life. ✗ Costly, idle time</td></tr>
+          <tr><td><strong>Routine</strong></td><td>Regular intervals</td><td>Day-to-day</td><td>Lubrication, cleaning, overhaul during planned shutdowns</td></tr>
+          <tr><td><strong>Predictive</strong></td><td>Based on condition monitoring</td><td>Condition-based</td><td>✓ Optimal — intervene only when needed</td></tr>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Preventive Maintenance KPIs</div>
+        <div class="formula-box">
+Inspection Completion Rate  = (Inspections incomplete / Scheduled) × 100  → should be < 10%
+Dept Performance            = (Hours worked / Scheduled hours) × 100
+Downtime Ratio              = Downtime hours / Available machine hours
+Breakdown Frequency         = No. of breakdowns / Available machine hours
+Planning Effectiveness      = Labour hours on scheduled maintenance / Total maintenance hours
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Machine Replacement</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">REPLACEMENT POLICY</div>
+            <ul class="kp">
+              <li><strong>Individual Replacement:</strong> Replace only when item fails</li>
+              <li><strong>Group Replacement:</strong> Replace all items at fixed intervals + failed ones individually between intervals</li>
+              <li>Optimal when group replacement cost < individual average cost</li>
+              <li>Compare: Cost of group replace + Individual replacements vs. Cost of all individual replacements</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">ECONOMIC LIFE / OPTIMAL REPLACEMENT</div>
+            <ul class="kp">
+              <li>Total Cost = Capital cost + Maintenance cost - Resale value</li>
+              <li>Average Annual Cost = Total Cost / Years</li>
+              <li>Optimal replacement = year when Average Annual Cost is minimum</li>
+              <li>After this point, keeping old machine costs more than replacing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Spare Parts Management</div>
+        <div class="hl hl-green"><strong>VED Analysis:</strong> Vital (must stock, critical impact) · Essential (moderate, some backup) · Desirable (slow moving, can wait)<br><strong>FSN Analysis:</strong> Fast moving · Slow moving · Non-moving (for disposal decisions)<br><strong>ABC Analysis:</strong> A = High value/low vol (tight control) · B = Medium · C = Low value/high vol</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 8 ══════════════ -->
+    <div class="module" id="m8">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 8 · 10% WEIGHTAGE</div>
+        <div class="module-title">Introduction to Strategic Management</div>
+        <div class="module-desc">Strategy · Vision/Mission · BSC · EVA · Organisational Genomics</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">What is Strategy?</div>
+        <div class="hl hl-blue">Strategy = <em>direction & scope of an organisation over the long term, achieving advantage through configuration of resources within a changing environment to fulfil stakeholder expectations.</em></div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">3 LEVELS OF STRATEGY</div>
+            <ul class="kp">
+              <li><strong>Corporate:</strong> Overall scope — diversification, acquisitions, portfolio management</li>
+              <li><strong>Business (SBU):</strong> How to compete in specific markets — competitive/cooperative strategies</li>
+              <li><strong>Functional/Operational:</strong> How to deliver corporate/business strategy — HR, marketing, ops</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">STRATEGIC MANAGEMENT PROCESS</div>
+            <ul class="kp">
+              <li><strong>Environmental Scanning:</strong> Monitor internal/external</li>
+              <li><strong>Strategy Formulation:</strong> Mission, objectives, strategies, policies</li>
+              <li><strong>Strategy Implementation:</strong> Programs, budgets, procedures</li>
+              <li><strong>Evaluation & Control:</strong> Monitor, compare, correct</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Vision, Mission, Culture</div>
+        <div class="card-grid">
+          <div class="card c-green">
+            <div class="card-title">KEY DEFINITIONS</div>
+            <ul class="kp">
+              <li><strong>Vision:</strong> Desired future state — aspirational, inspiring</li>
+              <li><strong>Mission:</strong> Reason for existence — what we do, for whom</li>
+              <li><strong>Objectives:</strong> Specific measurable targets (SMART)</li>
+              <li><strong>Culture:</strong> Shared values, beliefs, norms → shapes strategic behaviour</li>
+            </ul>
+          </div>
+          <div class="card c-red">
+            <div class="card-title">RED vs BLUE OCEAN ⭐</div>
+            <ul class="kp">
+              <li><strong>Red Ocean:</strong> Compete in existing market, beat rivals, exploit existing demand, value-cost trade-off</li>
+              <li><strong>Blue Ocean:</strong> Create uncontested market, make competition irrelevant, create new demand, break value-cost trade-off</li>
+              <li>Concept: W. Chan Kim & Renée Mauborgne (2004)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Balanced Scorecard (BSC) ⭐</div>
+        <div class="hl hl-purple">Developed by <strong>Kaplan & Norton</strong>. Translates strategy into 4 perspectives of performance measurement.</div>
+        <table class="comp-table">
+          <tr><th>Perspective</th><th>Question</th><th>Example Measures</th></tr>
+          <tr><td><strong>Financial</strong></td><td>How do we look to shareholders?</td><td>ROI, EVA, Revenue growth, Profit margins</td></tr>
+          <tr><td><strong>Customer</strong></td><td>How do customers see us?</td><td>Satisfaction, retention, market share, on-time delivery</td></tr>
+          <tr><td><strong>Internal Business Process</strong></td><td>What must we excel at?</td><td>Cycle time, defect rate, productivity, innovation rate</td></tr>
+          <tr><td><strong>Learning & Growth</strong></td><td>Can we continue to improve?</td><td>Employee training hrs, skill levels, system capabilities</td></tr>
+        </table>
+        <div class="hl hl-green">BSC links KPIs to strategy via <strong>Strategy Map</strong> (cause-and-effect chain). Learning & Growth → Internal Process → Customer → Financial.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">EVA — Economic Value Added ⭐</div>
+        <div class="formula-box">
+EVA = NOPAT - Cost of Capital
+    = Net Operating Profit After Tax - (Invested Capital × WACC)
+
+Where:
+NOPAT = EBIT × (1 - Tax Rate)
+WACC  = Weighted Average Cost of Capital
+
+Positive EVA → Value creation for shareholders
+Negative EVA → Value destruction
+
+EVA = IC × (ROIC - WACC)   [alternative form]
+IC = Invested Capital, ROIC = Return on Invested Capital
+        </div>
+        <div class="hl hl-amber">EVA-driven responsibility accounting: managers held accountable for EVA of their units. Aligns managerial decisions with shareholder value creation.</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 9 ══════════════ -->
+    <div class="module" id="m9">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 9 · 10% WEIGHTAGE</div>
+        <div class="module-title">Strategic Analysis & Strategic Planning</div>
+        <div class="module-desc">PESTEL · Value Chain · Porter's 5 Forces · SWOT · BCG · Planning Stages</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">PESTEL Analysis</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">MACRO ENVIRONMENT FACTORS</div>
+            <ul class="kp">
+              <li><strong>P</strong>olitical: Govt policy, stability, regulations</li>
+              <li><strong>E</strong>conomic: Growth rate, interest/exchange/inflation rates</li>
+              <li><strong>S</strong>ocial: Demographics, culture, lifestyle changes</li>
+              <li><strong>T</strong>echnological: Innovation, automation, R&D, digital disruption</li>
+              <li><strong>E</strong>nvironmental: Climate, sustainability, carbon footprint</li>
+              <li><strong>L</strong>egal: Labour law, IP, consumer protection</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">VALUE CHAIN (Porter)</div>
+            <ul class="kp">
+              <li><strong>Primary:</strong> Inbound Logistics → Operations → Outbound Logistics → Marketing & Sales → Service</li>
+              <li><strong>Support:</strong> Procurement · Technology Dev · HR Management · Firm Infrastructure</li>
+              <li>Margin = Value created - Cost of activities</li>
+              <li>Upstream (early in chain) vs Downstream (late in chain)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Porter's 5 Forces ⭐</div>
+        <div class="card-grid">
+          <div class="card c-red">
+            <div class="card-title">5 FORCES</div>
+            <ul class="kp">
+              <li><strong>1. Threat of New Entrants:</strong> Barriers — economies of scale, brand loyalty, capital, govt regulation, switching costs</li>
+              <li><strong>2. Rivalry Among Existing:</strong> Number of firms, growth rate, exit barriers, switching costs</li>
+              <li><strong>3. Bargaining Power of Buyers:</strong> Volume, alternatives, switching costs, backward integration threat</li>
+              <li><strong>4. Bargaining Power of Suppliers:</strong> Uniqueness, alternatives, forward integration threat</li>
+              <li><strong>5. Threat of Substitutes:</strong> Price-performance ratio, switching costs</li>
+            </ul>
+          </div>
+          <div class="card c-purple">
+            <div class="card-title">VRIO FRAMEWORK (Barney)</div>
+            <ul class="kp">
+              <li><strong>V</strong>aluable: Does it provide competitive advantage?</li>
+              <li><strong>R</strong>are: Do competitors lack it?</li>
+              <li><strong>I</strong>nimitability: Hard to copy?</li>
+              <li><strong>O</strong>rganisation: Organised to exploit it?</li>
+              <li>Only resources passing all 4 tests → <em>sustained competitive advantage</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="hl hl-blue">Also note <strong>Complementors</strong> (Andrew Grove/Intel) — 6th force — companies whose products add value to yours, increasing demand (e.g. software for PCs).</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">SWOT / SWOTC Analysis ⭐</div>
+        <div class="card-grid">
+          <div class="card c-green">
+            <div class="card-title">SWOT MATRIX</div>
+            <ul class="kp">
+              <li><strong>S</strong>trengths: Internal positive factors</li>
+              <li><strong>W</strong>eaknesses: Internal negative factors</li>
+              <li><strong>O</strong>pportunities: External positive factors</li>
+              <li><strong>T</strong>hreats/<strong>C</strong>hallenges: External negative factors</li>
+              <li>Goal: Match S to O, use S to counter T, fix W</li>
+            </ul>
+          </div>
+          <div class="card c-blue">
+            <div class="card-title">SWOT LIMITATIONS</div>
+            <ul class="kp">
+              <li>Difficult to classify O vs T clearly</li>
+              <li>Generates long lists, not priorities</li>
+              <li>Risk of oversimplification</li>
+              <li>Biased toward evaluator's viewpoint</li>
+              <li>Not a substitute for value chain, CSF analysis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">BCG Matrix ⭐</div>
+        <div class="bcg-grid">
+          <div class="bcg-cell bcg-star">
+            <strong>⭐ STAR</strong>
+            <span>High share, High growth. Self-sustaining, may need investment to maintain. Future cash cow.</span>
+          </div>
+          <div class="bcg-cell bcg-qm">
+            <strong>❓ QUESTION MARK</strong>
+            <span>Low share, High growth. Needs heavy investment. May become star or become dog. Also called "Problem Child".</span>
+          </div>
+          <div class="bcg-cell bcg-cow">
+            <strong>🐄 CASH COW</strong>
+            <span>High share, Low growth. Generates surplus cash. Milk to fund Stars & Question Marks. Don't over-invest.</span>
+          </div>
+          <div class="bcg-cell bcg-dog">
+            <strong>🐕 DOG</strong>
+            <span>Low share, Low growth. Cash drain. BCG recommends divestment or closure. May have hidden value in portfolio dependencies.</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;padding:0 4px">← Low Market Share | High Market Share → (X-axis) &nbsp;|&nbsp; High Growth Rate ↑ (Y-axis, top) · Low Growth Rate ↓ (bottom)</div>
+        <div class="hl hl-amber"><strong>BCG Limitations:</strong> Vague definitions of 'high/low'; capital market assumption flaw; dogs may be necessary for portfolio synergy; self-fulfilling prophecy risk for cash cows.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">5 Stages of Strategic Planning</div>
+        <div class="hl hl-green">
+          <strong>i.</strong> Select Mission & Goals →
+          <strong>ii.</strong> External Analysis (Opportunities & Threats) →
+          <strong>iii.</strong> Internal Analysis (Strengths & Weaknesses) →
+          <strong>iv.</strong> Select Strategies (SWOT comparison) →
+          <strong>v.</strong> Implement Strategies → [Feedback Loop back to i]
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 10 ══════════════ -->
+    <div class="module" id="m10">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 10 · 10% WEIGHTAGE</div>
+        <div class="module-title">Formulation & Implementation of Strategy</div>
+        <div class="module-desc">Functional Strategies · SBU · BPR · Management Control · Goal Congruence</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Functional Strategy Formulation</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">PRODUCTION STRATEGY</div>
+            <ul class="kp">
+              <li>Cost leadership (economies of scale, efficiency)</li>
+              <li>Quality differentiation (TQM, zero defects)</li>
+              <li>Flexibility (agile, custom orders)</li>
+              <li>Speed (JIT, lean, quick delivery)</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">SUPPLY CHAIN STRATEGY</div>
+            <ul class="kp">
+              <li>Efficient supply chain → cost minimisation (stable demand)</li>
+              <li>Responsive supply chain → quick response (uncertain demand)</li>
+              <li>Lean + Agile hybrid for volatile demand</li>
+            </ul>
+          </div>
+          <div class="card c-green">
+            <div class="card-title">HR STRATEGY</div>
+            <ul class="kp">
+              <li>Talent acquisition & retention</li>
+              <li>Training, development, empowerment</li>
+              <li>Performance management systems</li>
+              <li>Organisational culture alignment</li>
+            </ul>
+          </div>
+          <div class="card c-red">
+            <div class="card-title">MARKETING STRATEGY</div>
+            <ul class="kp">
+              <li>Market segmentation, targeting, positioning</li>
+              <li>4Ps: Product, Price, Place, Promotion</li>
+              <li>Digital marketing, social media strategy</li>
+              <li>CRM — customer lifetime value</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Strategic Business Unit (SBU)</div>
+        <div class="hl hl-blue"><strong>SBU</strong> = a semi-autonomous unit within a larger organisation, responsible for its own strategy, P&L, and competitive positioning. Has its own competitors, customers, and mission. Allows large firms to apply Porter's 5 forces at the right level (SBU, not whole org).</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Business Process Re-engineering (BPR) ⭐</div>
+        <div class="hl hl-purple">Defined by Hammer & Champy (1993): <em>"Fundamental rethinking and radical redesign of business processes to achieve dramatic improvements in critical measures like cost, quality, speed, and service."</em></div>
+        <div class="card-grid">
+          <div class="card c-purple">
+            <div class="card-title">BPR CHARACTERISTICS</div>
+            <ul class="kp">
+              <li>Radical (not incremental) change</li>
+              <li>Process-oriented (cross-functional)</li>
+              <li>Customer-focused</li>
+              <li>Technology-enabled</li>
+              <li>Results: Gains in efficiency, quality, speed</li>
+            </ul>
+          </div>
+          <div class="card c-red">
+            <div class="card-title">BPR CONCERNS</div>
+            <ul class="kp">
+              <li>Process complexity — hard to redesign</li>
+              <li>High failure rate (~70% of BPR projects fail)</li>
+              <li>Employee resistance and job losses</li>
+              <li>IT dependency — costly implementation</li>
+              <li>Top management commitment critical</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Management Control Systems</div>
+        <table class="comp-table">
+          <tr><th>Level</th><th>Focus</th><th>Timeframe</th><th>Who</th></tr>
+          <tr><td><strong>Strategic Control</strong></td><td>Long-term strategy direction</td><td>Years</td><td>Top Management</td></tr>
+          <tr><td><strong>Management Control</strong></td><td>Resource acquisition & use; budget adherence</td><td>Months/Quarters</td><td>Middle Management</td></tr>
+          <tr><td><strong>Operational Control</strong></td><td>Day-to-day tasks; specific tasks efficiently</td><td>Days/Weeks</td><td>Supervisors</td></tr>
+        </table>
+        <div class="hl hl-green"><strong>Goal Congruence:</strong> Aligning individual/departmental goals with organisational goals. Achieved through performance management, incentive systems, and organisational culture. MCS should prevent dysfunctional behaviour and sub-optimisation.</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MODULE 11 ══════════════ -->
+    <div class="module" id="m11">
+      <div class="module-header">
+        <div class="module-eyebrow">MODULE 11 · 10% WEIGHTAGE</div>
+        <div class="module-title">Digital Strategy</div>
+        <div class="module-desc">Digital Transformation · Disruptive Models · Social Marketing · Innovation</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Digital Transformation</div>
+        <div class="hl hl-blue">Integration of digital technology into all areas of a business, fundamentally changing how it operates and delivers value. Not just IT upgrade — it's <strong>cultural and operational change.</strong></div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">PILLARS OF DIGITAL TRANSFORMATION</div>
+            <ul class="kp">
+              <li>Customer Experience (CX) redesign</li>
+              <li>Operational Agility</li>
+              <li>Culture and Leadership</li>
+              <li>Workforce Enablement</li>
+              <li>Digital Technology Integration</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">KEY TECHNOLOGIES</div>
+            <ul class="kp">
+              <li>AI & Machine Learning</li>
+              <li>Big Data & Analytics</li>
+              <li>Cloud Computing</li>
+              <li>IoT (Internet of Things)</li>
+              <li>Blockchain</li>
+              <li>Robotic Process Automation (RPA)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Disruptive Business Models</div>
+        <div class="hl hl-red"><strong>Disruption</strong> (Clayton Christensen): New entrant starts at low end/new market segment, gradually moves upmarket until it displaces established players. e.g. Netflix disrupting Blockbuster, Uber disrupting taxis.</div>
+        <div class="card-grid">
+          <div class="card c-green">
+            <div class="card-title">PLATFORM MODELS</div>
+            <ul class="kp">
+              <li>Two-sided/multi-sided markets (Uber, Airbnb, Amazon)</li>
+              <li>Network effects: value grows with each user</li>
+              <li>Asset-light, scalable</li>
+            </ul>
+          </div>
+          <div class="card c-purple">
+            <div class="card-title">INNOVATION TYPES</div>
+            <ul class="kp">
+              <li><strong>Sustaining:</strong> Improves existing products for existing customers</li>
+              <li><strong>Disruptive:</strong> New market or low-end disruption</li>
+              <li><strong>Radical:</strong> Breakthrough (rarely commercially practical alone)</li>
+              <li><strong>Incremental:</strong> Small, continuous improvements</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Digital & Social Marketing Strategy</div>
+        <div class="card-grid">
+          <div class="card c-blue">
+            <div class="card-title">DIGITAL MARKETING</div>
+            <ul class="kp">
+              <li>SEO / SEM / Content Marketing</li>
+              <li>Email marketing, Influencer marketing</li>
+              <li>Programmatic advertising</li>
+              <li>Data analytics → personalisation</li>
+              <li>Customer journey mapping</li>
+            </ul>
+          </div>
+          <div class="card c-amber">
+            <div class="card-title">SOCIAL MEDIA STRATEGY</div>
+            <ul class="kp">
+              <li>Platform selection (target audience-driven)</li>
+              <li>Content calendar and engagement</li>
+              <li>Community building and UGC</li>
+              <li>Social listening and ORM</li>
+              <li>ROI measurement: reach, engagement, conversions</li>
+            </ul>
+          </div>
+        </div>
+        <div class="hl hl-green"><strong>Emerging Trends:</strong> Metaverse marketing · AI chatbots · Voice search · AR/VR experiences · Hyper-personalisation · Micro-influencers · Short-form video (Reels/TikTok)</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Quick Revision Cheat Sheet</div>
+        <table class="comp-table">
+          <tr><th>Concept</th><th>Key Formula / Fact</th><th>Module</th></tr>
+          <tr><td>EOQ</td><td>√(2AS/C)</td><td>M2</td></tr>
+          <tr><td>ERL</td><td>√(2AS / C(1-d/p))</td><td>M2</td></tr>
+          <tr><td>PERT expected time</td><td>(t₀ + 4tm + tp) / 6</td><td>M6</td></tr>
+          <tr><td>PERT variance</td><td>[(tp - t₀)/6]²</td><td>M6</td></tr>
+          <tr><td>EVA</td><td>NOPAT - (IC × WACC)</td><td>M8</td></tr>
+          <tr><td>Productivity</td><td>Output / Input</td><td>M5</td></tr>
+          <tr><td>Normal Time</td><td>Observed × Rating / 100</td><td>M4</td></tr>
+          <tr><td>Standard Time</td><td>Normal Time × (1 + Allowance%)</td><td>M4</td></tr>
+          <tr><td>Queuing Ls</td><td>λ/(μ-λ)</td><td>M4</td></tr>
+          <tr><td>Total Float</td><td>LFT(head) - EST(tail) - Duration</td><td>M6</td></tr>
+          <tr><td>Free Float</td><td>Total Float - Head Slack</td><td>M6</td></tr>
+          <tr><td>Reorder Level</td><td>Max usage × Max lead time</td><td>M2</td></tr>
+          <tr><td>CPM Crash cost/period</td><td>(Crash cost - Normal cost) / (Normal - Crash time)</td><td>M6</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const modules = ['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11'];
+  let current = 'm1';
+
+  // Build progress dots
+  const dotsEl = document.getElementById('dots');
+  modules.forEach((m, i) => {
+    const d = document.createElement('div');
+    d.className = 'prog-dot' + (m === current ? ' active' : '');
+    d.onclick = () => show(m);
+    d.id = 'dot-' + m;
+    dotsEl.appendChild(d);
+  });
+
+  function show(id) {
+    document.getElementById(current).classList.remove('active');
+    document.getElementById('nav-' + current).classList.remove('active');
+    document.getElementById('dot-' + current).classList.remove('active');
+
+    current = id;
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    document.getElementById('dot-' + id).classList.add('active');
+
+    document.querySelector('.main').scrollTop = 0;
+  }
+</script>
+</body>
+</html>
